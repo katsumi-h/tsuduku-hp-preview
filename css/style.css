@@ -173,3 +173,79 @@ section[id]{scroll-margin-top:0}
 /* 2026-12-22 本人の決定：節の見出しを、現れる前も画面読み上げの見出し一覧に出す。前は visibility:hidden で隠していたので、下へ動かすまで読み上げに出なかった
    透明にするだけ（opacity:0）に替える。見た目と現れ方の動きは前と同じ */
 .motion-ready .section-heading:not(.is-visible){visibility:visible;opacity:0}
+
+/* 2026-12-28 本人の依頼：お問い合わせのページ（contact.html）。最後はワードプレス（Contact Form 7）で作る。いまは受け取りをつながない見本
+   写真の大きい見出しは置かず、白い地に節の見出し（緑の線と英字）で始める。上の帯は 1ページ目と同じ濃い字にする（スマホでメニューを開いたときは白）
+   入力欄と選ぶ所は高さ 44px 以上、入力の字は 16px。入力欄の枠 #488881 は地の #fafafa で 3.9（3 以上）。間違いの色 #b42318 は 6.3（4.5 以上） */
+.contact-page{--err:#b42318}
+.contact-page .site-header:not(.is-scrolled){color:#333}
+.contact-page .site-header .brand,.contact-page .site-header .site-nav{text-shadow:none}
+@media(max-width:768px){.contact-page.menu-open .site-header:not(.is-scrolled){color:#fff}}
+.contact-content{padding-top:85px}
+.contact-form-section{padding-top:110px}
+.contact-page .section-heading h1{color:var(--deep);font-size:16px;font-weight:500;line-height:1.6}
+.contact-lead,.contact-page .cf-note,.contact-page .cf-error,.contact-page .cf-status,.contact-page .contact-block p,.contact-page label{word-break:keep-all;overflow-wrap:anywhere}
+.contact-lead{margin:0 0 50px;color:#483d3a;font-size:17px;line-height:2}
+.cf-table{border-top:1px solid #979797}
+.cf-field{display:grid;grid-template-columns:15em minmax(0,1fr);align-items:start;gap:10px 30px;padding:24px 0;border-bottom:1px solid #979797}
+.cf-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-height:50px}
+.cf-label{margin:0;color:var(--deep);font-size:16px;font-weight:700;line-height:1.6}
+.cf-badge{flex:none;margin:0;padding:3px 9px;border:1px solid var(--deep);border-radius:4px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.cf-badge.is-req{background:var(--deep);color:#fff}
+.cf-badge:not(.is-req){border-color:#767676;background:#fff;color:#767676}
+.cf-body{min-width:0}
+.cf-note{margin:0 0 10px;color:#483d3a;font-size:14px;line-height:1.9}
+.cf-input{display:block;width:100%;min-height:50px;margin:0;padding:11px 14px;border:1px solid var(--green);border-radius:6px;background:#fff;color:#333;font:inherit;font-size:16px;line-height:1.7;-webkit-appearance:none;appearance:none}
+/* 電話番号の欄は、パソコン幅（769px 以上）でだけ短くする。スマホ幅ではほかの欄と幅をそろえる */
+@media(min-width:769px){.cf-input-tel{max-width:20em}}
+.cf-textarea{min-height:220px;resize:vertical}
+.cf-input:focus,.cf-input:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-color:var(--deep)}
+.cf-field.is-invalid .cf-input{border:2px solid var(--err);padding:10px 13px}
+.cf-error{margin:0;color:var(--err);font-size:14px;font-weight:700;line-height:1.8}
+.cf-error:not(:empty){position:relative;margin-top:8px;padding-left:16px}
+.cf-error:not(:empty)::before{content:"";position:absolute;left:0;top:calc(.9em - 4px);width:8px;height:8px;border-radius:50%;background:var(--err)}
+.cf-error:empty{display:none}
+.cf-choices{display:flex;flex-wrap:wrap;gap:0 30px}
+.cf-choice,.cf-check{position:relative;display:flex;align-items:center;gap:10px;min-height:48px}
+.cf-choice label,.cf-check label{display:block;min-height:48px;padding:11px 0;color:#333;line-height:1.6;cursor:pointer}
+.cf-choice label::before,.cf-check label::before{content:"";position:absolute;inset:0}
+.cf-choice input,.cf-check input{position:relative;z-index:1;flex:none;display:grid;place-content:center;width:22px;height:22px;margin:0;border:1px solid var(--green);background:#fff;-webkit-appearance:none;appearance:none;cursor:pointer}
+.cf-choice input{border-radius:50%}
+.cf-check input{border-radius:4px}
+.cf-choice input::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--deep);transform:scale(0);transition:transform .2s}
+.cf-choice input:checked{border-color:var(--deep)}
+.cf-choice input:checked::before{transform:scale(1)}
+.cf-check input:checked{border-color:var(--deep);background:var(--deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.3L16.5 7.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.cf-choice input:focus-visible,.cf-check input:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.cf-field.is-invalid .cf-check input{border:2px solid var(--err)}
+.cf-consent .cf-body{grid-column:2}
+.cf-consent-row{display:flex;align-items:center;gap:6px 14px}
+.cf-consent-row .cf-check{min-width:0}
+.cf-actions{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:45px}
+.contact-page .cf-button{margin:0;border:0;font:inherit;font-size:16px;cursor:pointer}
+.contact-page .cf-button:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.cf-status{margin:0;width:100%;max-width:560px;scroll-margin-bottom:24px;color:#173f39;font-size:16px;font-weight:700;line-height:1.9;text-align:center}
+.cf-status:not(:empty){padding:16px 20px;border:2px solid var(--green);border-radius:10px;background:#fff}
+.contact-other{padding-top:20px}
+.contact-other .contact-grid{margin-top:0}
+.contact-other .contact-block p{margin:0 0 20px;color:#483d3a;font-size:16px;line-height:1.9}
+.contact-other .email-line{margin-top:0}
+.contact-other .green-button{margin:0}
+@media(max-width:768px){
+ .contact-form-section{padding-top:56px}
+ .contact-lead{margin-bottom:36px;font-size:16px;line-height:1.9}
+ .cf-field{grid-template-columns:minmax(0,1fr);gap:8px;padding:20px 0}
+ .cf-head{min-height:0}
+ .cf-consent .cf-body{grid-column:1}
+ .cf-choices{flex-direction:column}
+ .contact-page .cf-button{width:100%}
+}
+@media(prefers-reduced-motion:reduce){.cf-choice input::before{transition:none}}
+/* 句の切れ目でだけ折る小さなまとまり（パターンBと同じ名前） */
+.nb{white-space:nowrap}
+
+/* 2026-12-28：本文も句の切れ目（<wbr>）でだけ折る（パターンBと同じ切れ目を写した）。前は本文の行が句の途中で折れていた
+   つなぐ文（.bridge）も切れ目を入れたので、1語扱いをやめていた決まり（word-break:normal）を戻す */
+p,li,label{word-break:keep-all;overflow-wrap:anywhere}
+.bridge{word-break:keep-all;overflow-wrap:anywhere}
+.address-part,.email-link,.email-link .label{word-break:normal}

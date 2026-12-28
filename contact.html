@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ｜つづく制作室合同会社</title>
+<!-- 検索結果に出る説明文は、このページの本文をそのまま使う（新しい文は作らない） -->
+<meta name="description" content="ホームページ・LP制作と業務効率化のご相談をこちらのフォームでお受けします。初回のご相談は無料です。">
+<meta name="robots" content="noindex, nofollow"><meta name="format-detection" content="telephone=no"><link rel="icon" href="data:,"><link rel="stylesheet" href="css/style.css?v=20261229a"><script defer src="js/site.js?v=20261229a"></script><script defer src="js/contact.js?v=20261229a"></script></head>
+<body class="inner-page contact-page"><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-name">つづく制作室合同会社</span><span class="brand-description">ホームページ制作／<wbr>ハウスクリーニング</span></a><button class="menu-toggle" type="button" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span><span></span></button><nav id="site-nav" class="site-nav"><!-- メニューは事業名を並べず「サービス」の1つにして、1ページ目の事業のご案内で説明する（2026-12-17 本人の決定） --><a class="nav-link" href="index.html#service"><span class="label">サービス</span></a><a class="nav-link" href="index.html#company"><span class="label">会社概要</span></a><a class="nav-link" href="contact.html" aria-current="page"><span class="label">お問い合わせ</span></a></nav></div></header><div class="menu-backdrop" hidden></div><main>
+<!-- お問い合わせのページ（2026-12-28 本人の依頼）。最後はワードプレスで作る。いまは受け取りをつながない見本。
+     写真の大きい見出しは置かず、白い地に節の見出し（緑の線と英字）で始める -->
+<div class="page-content contact-content">
+<section class="section contact-form-section" data-reveal>
+<div class="narrow">
+<div class="section-heading"><h1 class="heading-ja">ご相談・<wbr>お問い合わせ</h1><span class="en" aria-hidden="true">Contact</span></div>
+<p class="contact-lead">ホームページ・<wbr>LP制作と<wbr>業務効率化の<wbr>ご相談を<wbr><span class="nb">こちらのフォームで</span><wbr>お受けします。<wbr><span class="nb">初回のご相談は無料です。</span></p>
+<!-- 入力欄の name は Contact Form 7 の書き方（your-name など）に寄せた。action は付けない（どこにも送らない）。
+     送るボタンは HTML では type="button"（JavaScript が無いときは押しても何も起きない）。contact.js が動くと送るボタンになり、入力を確かめて見本の文を出す -->
+<form class="cform" data-cform>
+<div class="cf-table">
+<div class="cf-field"><div class="cf-head"><label class="cf-label" for="your-name">お名前</label><p class="cf-badge is-req">必須</p></div><div class="cf-body"><input class="cf-input" type="text" id="your-name" name="your-name" autocomplete="name" required><p class="cf-error" id="your-name-error"></p></div></div>
+<div class="cf-field"><div class="cf-head"><label class="cf-label" for="your-company">会社名・<wbr>屋号</label><p class="cf-badge">任意</p></div><div class="cf-body"><input class="cf-input" type="text" id="your-company" name="your-company" autocomplete="organization"></div></div>
+<div class="cf-field"><div class="cf-head"><label class="cf-label" for="your-email">メールアドレス</label><p class="cf-badge is-req">必須</p></div><div class="cf-body"><input class="cf-input" type="email" id="your-email" name="your-email" autocomplete="email" spellcheck="false" autocapitalize="off" required><p class="cf-error" id="your-email-error"></p></div></div>
+<div class="cf-field"><div class="cf-head"><label class="cf-label" for="your-tel">電話番号</label><p class="cf-badge">任意</p></div><div class="cf-body"><input class="cf-input cf-input-tel" type="tel" id="your-tel" name="your-tel" autocomplete="tel"></div></div>
+<div class="cf-field"><div class="cf-head"><p class="cf-label" id="your-type-label">ご相談の<wbr>種類</p><p class="cf-badge">任意</p></div><div class="cf-body"><div class="cf-choices" role="radiogroup" aria-labelledby="your-type-label">
+<div class="cf-choice"><input type="radio" id="your-type-1" name="your-type" value="ホームページ・LP制作"><label for="your-type-1">ホームページ・<wbr>LP制作</label></div>
+<div class="cf-choice"><input type="radio" id="your-type-2" name="your-type" value="業務効率化"><label for="your-type-2">業務効率化</label></div>
+<div class="cf-choice"><input type="radio" id="your-type-3" name="your-type" value="その他"><label for="your-type-3">その他</label></div>
+</div></div></div>
+<div class="cf-field"><div class="cf-head"><label class="cf-label" for="your-message">ご相談の<wbr>内容</label><p class="cf-badge is-req">必須</p></div><div class="cf-body"><p class="cf-note" id="your-message-note">作りたいものや<wbr>今の<wbr>お困りごとを<wbr>お書きください。<wbr>まだ<wbr>何も<wbr>決まっていなくても<wbr>大丈夫です。</p><textarea class="cf-input cf-textarea" id="your-message" name="your-message" rows="8" aria-describedby="your-message-note" required></textarea><p class="cf-error" id="your-message-error"></p></div></div>
+<div class="cf-field cf-consent"><div class="cf-body"><div class="cf-consent-row"><div class="cf-check"><input type="checkbox" id="your-consent" name="your-consent" value="1" required><label for="your-consent">個人情報の<wbr>取り扱いに<wbr>同意します</label></div><p class="cf-badge is-req">必須</p></div><p class="cf-error" id="your-consent-error"></p></div></div>
+</div>
+<div class="cf-actions"><button class="green-button cf-button" type="button" data-cform-submit><span class="label">送信する</span></button><p class="cf-status" role="status" data-cform-status></p></div>
+</form>
+</div>
+</section>
+<!-- メールと、ぐるり屋本舗の案内。メールのアドレスは今と同じ mailto -->
+<section class="section contact-section contact-other" data-reveal>
+<div class="narrow">
+<div class="contact-grid">
+<div class="contact-block"><p>メールでも<wbr>ご相談を<wbr>お受けしています。</p><p class="email-line"><a class="email-link" href="mailto:tsuduku.seisakushitsu@gmail.com"><span class="label">tsuduku.<wbr>seisakushitsu<wbr>@gmail.com</span></a></p></div>
+<div class="contact-block"><p>ハウスクリーニングと<wbr>便利屋の<wbr>ご相談は<wbr>「ぐるり屋本舗」の<wbr>サイトで<wbr>お受けしています。</p><a class="green-button" href="https://gururiyahonpo.com/" target="_blank" rel="noopener"><span class="label">ぐるり屋本舗の<wbr>サイトを見る</span><span aria-hidden="true"> ↗</span></a></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="site-footer"><div class="footer-inner"><nav class="footer-nav"><a class="footer-link" href="index.html"><span class="label">トップ</span></a><a class="footer-link" href="web.html"><span class="label">ホームページ・<wbr>LP制作</span></a><a class="footer-link" href="gururiya.html"><span class="label">ハウスクリーニング</span></a><a class="footer-link" href="index.html#company"><span class="label">会社概要</span></a><a class="footer-link" href="contact.html" aria-current="page"><span class="label">お問い合わせ</span></a></nav><div class="footer-company"><p class="footer-brand">つづく制作室合同会社</p><p><span class="address-part">〒252-0235</span> <wbr><span class="address-part">神奈川県</span><wbr><span class="address-part">相模原市</span><wbr><span class="address-part">中央区</span><wbr><span class="address-part">相生1-2-9-B</span></p><a class="email-link" href="mailto:tsuduku.seisakushitsu@gmail.com"><span class="label">tsuduku.<wbr>seisakushitsu<wbr>@gmail.com</span></a><a class="related-link" href="https://gururiyahonpo.com/" target="_blank" rel="noopener"><span class="label">ぐるり屋本舗（ハウスクリーニング・<wbr>便利屋）</span><span aria-hidden="true"> ↗</span></a></div></div><small class="copyright">© 2026 つづく制作室合同会社</small></footer>
+</body></html>

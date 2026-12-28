@@ -56,7 +56,7 @@ main{display:block;overflow:hidden;overflow:clip}
 
 /* ---------- 上の帯 ---------- */
 .site-header{position:fixed;z-index:50;inset:0 0 auto;height:var(--header-h);transition:background-color .5s var(--ease),box-shadow .5s var(--ease)}
-.site-header.is-scrolled{background:rgba(246,244,238,.88);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 1px 0 var(--line-2)}
+.site-header.is-scrolled{background:rgba(246,244,238,.95);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);box-shadow:0 1px 0 var(--line-2)}
 .header-inner{position:relative;height:100%;width:var(--wrap);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .brand{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;min-height:44px;line-height:1.45;flex-shrink:0}
 .brand-name{font-family:var(--serif);font-weight:400;font-size:17px;letter-spacing:.1em}
@@ -501,3 +501,152 @@ main{display:block;overflow:hidden;overflow:clip}
   .js [data-reveal="plate"] img{clip-path:none!important;transform:none!important}
   .thread-light,.thread-trail{display:none}
 }
+
+/* ---------- 9周目（2026-12-28）：最初の画面に写真を入れ、ミッションの字を小さくする ----------
+   写真は案1（相模原の丘と家並み）。方眼・線・光の下の層に置き、左と下を紙の色へ消して1枚の図面にする。
+   3行は左上の霧と空の上、家並みは右下。窓の明かりと句点の光は離す（重ねない・すぐ隣に並べない） */
+.hero-photo{position:absolute;inset:0;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,transparent var(--photo-fade-a,14%),#000 var(--photo-fade-b,44%));mask-image:linear-gradient(90deg,transparent 0,transparent var(--photo-fade-a,14%),#000 var(--photo-fade-b,44%))}
+.hero-photo-in{position:absolute;inset:0;-webkit-mask-image:linear-gradient(180deg,#000 0,#000 var(--photo-fade-c,76%),transparent 100%);mask-image:linear-gradient(180deg,#000 0,#000 var(--photo-fade-c,76%),transparent 100%)}
+.hero-photo picture{display:block;width:100%;height:100%}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:var(--photo-x,0%) var(--photo-y,100%);filter:saturate(.85) sepia(.06)}
+.hero{justify-content:flex-start;padding-top:calc(var(--header-h) + clamp(56px,11vh,132px))}
+.mission{font-size:clamp(20px,calc((100vw - 2 * var(--m)) / 16.8),73px)}
+@media (min-width:768px){.mission{font-size:min(4.6vw,73px)}}
+@media (max-width:719px){
+  /* 24px より小さいと、読みやすさの基準で「ふつうの字」になり、句点の色（差3.18）が足りなくなる。24px を下限にする */
+  .mission{font-size:max(24px,calc((100vw - 2 * var(--m)) / 14.5))}
+}
+@media (max-width:719px){
+  .hero-photo{top:auto;height:var(--photo-h,58%);-webkit-mask-image:none;mask-image:none}
+  .hero-photo-in{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 80%,transparent 100%)}
+  .hero-photo img{object-position:var(--photo-x-sp,92%) 50%}
+}
+/* 句点の真後ろは紙の地にする（光のにじみ・あたたかい方眼・写真に、句点の字の大きさぶんの穴をあける）。
+   字の形の画素で測ると、前は句点の後ろに橙のにじみと方眼の線が来て、差が 1.73〜2.67 だった。紙の上なら 3.18 */
+.hero-cross::before{background:radial-gradient(closest-side,rgba(255,178,92,0) 0,rgba(255,178,92,0) 11%,rgba(255,178,92,.34) 19%,rgba(255,178,92,.13) 42%,rgba(255,178,92,0) 100%)}
+.hero-warm{-webkit-mask-image:radial-gradient(circle at var(--lx,80%) var(--ly,60%),transparent 0,transparent calc(var(--fs,64px) * .6),#000 calc(var(--fs,64px) * .85),rgba(0,0,0,.45) 70px,transparent 210px);mask-image:radial-gradient(circle at var(--lx,80%) var(--ly,60%),transparent 0,transparent calc(var(--fs,64px) * .6),#000 calc(var(--fs,64px) * .85),rgba(0,0,0,.45) 70px,transparent 210px)}
+/* 穴は句点の位置を測れたとき（is-measured）だけあける。光が句点を離れたら（is-departed）閉じる（--hole を 1→0） */
+@property --hole{syntax:'<number>';inherits:true;initial-value:0}
+.hero.is-measured{--hole:1}
+.hero.is-measured.is-departed{--hole:0}
+@media (min-width:720px){
+  /* 点検役の指摘の直し（2026-12-29）：穴は句点の字のすぐ後ろ（字の大きさの .22 倍）だけ写真を消し、そこから字の 1.7 倍まで6段でゆっくり写真に戻す。
+     前は .55 倍まで消して 2.4 倍で戻していたので、家並みの上に白い丸の縁が見えていた */
+  .hero.is-measured .hero-photo picture{-webkit-mask-image:radial-gradient(circle at var(--lx) var(--ly),transparent 0,transparent calc(var(--fs,64px) * .22 * var(--hole)),rgba(0,0,0,.25) calc(var(--fs,64px) * .4 * var(--hole)),rgba(0,0,0,.5) calc(var(--fs,64px) * .65 * var(--hole)),rgba(0,0,0,.75) calc(var(--fs,64px) * .95 * var(--hole)),rgba(0,0,0,.92) calc(var(--fs,64px) * 1.3 * var(--hole)),#000 calc(var(--fs,64px) * (.02 + 1.7 * var(--hole))));mask-image:radial-gradient(circle at var(--lx) var(--ly),transparent 0,transparent calc(var(--fs,64px) * .22 * var(--hole)),rgba(0,0,0,.25) calc(var(--fs,64px) * .4 * var(--hole)),rgba(0,0,0,.5) calc(var(--fs,64px) * .65 * var(--hole)),rgba(0,0,0,.75) calc(var(--fs,64px) * .95 * var(--hole)),rgba(0,0,0,.92) calc(var(--fs,64px) * 1.3 * var(--hole)),#000 calc(var(--fs,64px) * (.02 + 1.7 * var(--hole))))}
+  /* 光のにじみ（橙）も、句点の近くから少しずつ始める（紙の丸の外側に橙の輪の縁ができないように）。スマホは前のまま（句点の後ろの色の差 3 を保つため） */
+  .hero-cross::before{background:radial-gradient(closest-side,rgba(255,178,92,0) 0,rgba(255,178,92,0) 5%,rgba(255,178,92,.12) 12%,rgba(255,178,92,.28) 22%,rgba(255,178,92,.13) 42%,rgba(255,178,92,0) 100%)}
+}
+@media (max-width:719px){
+  /* SCROLL の字が写真の上に乗らないよう、写真の下の端は早めに紙へ消す */
+  .hero-photo-in{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 66%,transparent 88%);mask-image:linear-gradient(180deg,transparent 0,#000 22%,#000 66%,transparent 88%)}
+}
+/* パソコン幅の写真の横の位置：写真が画面いっぱいに広がったときの幅（--photo-w）から、窓の明かり（写真の左から 63.4%）が
+   画面の右の端から 190px より内側に来るよう、写真を左へずらす（ずらさなくてよい幅では左の端にそろえる）。
+   縦は上の端にそろえる（横に長い画面で下を切る。上の空を残して、家並みが3行に近づかないように） */
+@media (min-width:720px){
+  .hero{--photo-w:max(100vw, max(600px, 100svh) * 1.7778)}
+  .hero-photo img{object-position:min(0px, 100vw - 190px - var(--photo-w) * .634) 0%}
+}
+/* 点検役の指摘の直し（2026-12-29）：パソコン幅は写真を1割大きく敷く（箱を 110% にする。object-fit:cover の大きさは箱で決まるため）。
+   上の端と左の端はそろえたまま広げるので、窓の明かりが右下へ動き、句点との距離が広がる（1280×720 で 189px → 284px）。
+   句点の後ろには家並みではなく、遠くの山のもやが来る。
+   横：窓の明かり（写真の左から 63.4%）が画面の右の端から 190px より内側。
+   縦：窓の明かり（写真の上から 71.2%）が最初の画面の高さの 80% より上（下の端のぼかし 76%〜100% に沈みきらないように）。足りなければ写真を上へずらす */
+@media (min-width:720px){
+  .hero{--photo-oy:min(0px, max(600px, 100svh) * .8 - var(--photo-w) * 1.1 / 1.7778 * .712)}
+  .hero-photo-in{overflow:hidden}
+  .hero-photo picture{position:absolute;left:0;top:0;width:110%;height:110%}
+  .hero-photo img{object-position:min(0px, 100vw - 190px - var(--photo-w) * 1.1 * .634) var(--photo-oy)}
+}
+/* 句点の真後ろに紙の色の小さな円を敷く（方眼のごく薄い線も、句点の後ろだけ隠す） */
+/* 紙の丸は、句点の字のすぐ後ろ（丸の 22% まで）だけを紙にして、外へ向けてあたたかい色で少しずつ消す（2026-12-29。前は 64% まで紙で、白い丸に見えた） */
+.hero-cross::after{content:"";position:absolute;left:var(--lx);top:var(--ly);width:1.3em;height:1.3em;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,var(--paper) 0,var(--paper) 22%,rgba(250,240,224,.7) 36%,rgba(252,236,212,.35) 56%,rgba(252,232,204,.12) 78%,rgba(252,232,204,0) 100%);pointer-events:none}
+.hero.is-departed .hero-cross::after{opacity:0}
+@media (prefers-reduced-motion:no-preference){.hero-cross::after{transition:opacity .5s ease}.hero.is-settled{transition:--lx .9s var(--ease),--ly .9s var(--ease),--fs .9s var(--ease),--hole .6s ease}}
+@media (max-width:719px){
+  /* スマホ：写真を箱より18%大きくして下にそろえ、上の空を少し切る（3行と丘の間が間延びしないように） */
+  .hero-photo-in{overflow:hidden}
+  .hero-photo picture{position:absolute;left:0;right:0;bottom:0;height:118%}
+  .hero-photo img{object-position:var(--photo-x-sp,85%) 100%}
+}
+
+/* ---------- 9周目：大切にしていること（本人の声「ちょっと大きい」） ----------
+   見出しは、ほかの節の見出し（27〜50px）より一段小さく（22〜36px）。5つの行も字と上下のあきを少し小さく。部品表の形（太い行番号・縦の罫線・上下の墨の線）はそのまま */
+.values .sheet-title{font-size:clamp(22px,2.3vw,36px);margin-bottom:clamp(44px,4.6vw,76px)}
+.values .sheet-title::after{bottom:-16px}
+.values .check{--row-pad:clamp(18px,1.8vw,28px);grid-template-columns:60px minmax(0,5fr) minmax(0,7fr)}
+.values .check::before{font-size:clamp(13px,.95vw,14px)}
+.values .check dt{gap:14px;font-size:clamp(17px,1.4vw,22px)}
+.values .check dd{font-size:15px;line-height:1.85}
+.values .tick{width:19px;height:19px}
+@media (max-width:719px){
+  .values .check{grid-template-columns:40px minmax(0,1fr);gap:8px 14px}
+  .values .check dt{gap:12px}
+}
+
+/* ---------- 9周目：お問い合わせのページ（contact.html）のフォーム ----------
+   表題欄と同じ、罫線で区切った表の形。左に項目の名前と必須・任意の札、右に入力欄。
+   入力欄と選ぶ所は高さ 44px 以上、入力の字は 16px（スマホで画面が勝手に大きくならない大きさ）。
+   間違いの色は紙の地で 4.5 以上（#A8281E は 6.4）。入力欄の枠は紙の地で 3 以上（--ink-3 は 5.9） */
+.contact-page{--err:#A8281E}
+/* 入力欄の名前（label）も句の切れ目でだけ折る（土台の決まりの一覧に label が無かった） */
+.contact-page label{word-break:keep-all;overflow-wrap:anywhere}
+.contact-hero .lead{margin-top:clamp(40px,5vw,88px)}
+.cf-table{border-block:1px solid rgba(27,34,50,.55)}
+.cf-field{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);align-items:start;gap:12px var(--gap);padding:clamp(24px,2.6vw,36px) 0}
+.cf-field+.cf-field{border-top:1px solid var(--line)}
+.cf-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;min-height:52px}
+.cf-label{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(16px,1.2vw,18px);line-height:1.6;letter-spacing:.08em;font-feature-settings:"palt"}
+.cf-badge{flex:none;margin:0;padding:5px 9px 4px;border:1px solid var(--ink);font-size:11px;line-height:1.3;letter-spacing:.14em;white-space:nowrap}
+.cf-badge.is-req{background:var(--ink);color:var(--paper)}
+.cf-badge:not(.is-req){border-color:var(--ink-3);color:var(--ink-3)}
+.cf-body{min-width:0}
+.cf-note{margin:0 0 14px;font-size:14px;line-height:1.9;color:var(--ink-2)}
+.cf-input{display:block;width:100%;min-height:52px;margin:0;padding:12px 16px;border:1px solid var(--ink-3);border-radius:0;background:rgba(255,255,255,.6);color:var(--ink);font:inherit;font-size:16px;line-height:1.7;letter-spacing:.04em;-webkit-appearance:none;appearance:none;transition:border-color .3s var(--ease),box-shadow .3s var(--ease)}
+/* 電話番号の欄は、表が2列になる幅（900px 以上）でだけ短くする。それより狭いと、ほかの欄と幅をそろえる */
+@media (min-width:900px){.cf-input-tel{max-width:22em}}
+.cf-textarea{min-height:236px;resize:vertical}
+.cf-input:hover{border-color:var(--ink)}
+.cf-input:focus{outline:none}
+.cf-input:focus-visible,.cf-input:focus{outline:2px solid var(--ink);outline-offset:3px;border-color:var(--ink);box-shadow:0 0 0 5px rgba(var(--glow),.18)}
+.cf-field.is-invalid .cf-input{border-color:var(--err);border-width:2px;padding:11px 15px}
+.cf-error{margin:0;font-size:14px;line-height:1.8;color:var(--err);letter-spacing:.04em}
+/* 文の中に <wbr> があるので、箱は flex にしない（flex にすると句ごとに別の箱になり、折れ方が崩れる） */
+.cf-error:not(:empty){position:relative;margin-top:10px;padding-left:17px}
+.cf-error:not(:empty)::before{content:"";position:absolute;left:0;top:calc(.9em - 3.5px);width:7px;height:7px;border-radius:50%;background:var(--err)}
+.cf-error:empty{display:none}
+/* 選ぶ所：丸い印（ラジオ）と四角い印（チェック）。印の横の名前を押しても選べる。行の高さは 48px */
+.cf-choices{display:flex;flex-wrap:wrap;gap:0 clamp(24px,2.6vw,40px)}
+.cf-choice,.cf-check{position:relative;display:flex;align-items:center;gap:12px;min-height:48px}
+.cf-choice label,.cf-check label{display:block;min-height:48px;padding:11px 0;cursor:pointer;line-height:1.6}
+.cf-choice label::before,.cf-check label::before{content:"";position:absolute;inset:0}
+.cf-choice input,.cf-check input{position:relative;z-index:1;flex:none;display:grid;place-content:center;width:22px;height:22px;margin:0;border:1px solid var(--ink-3);background:rgba(255,255,255,.6);-webkit-appearance:none;appearance:none;cursor:pointer}
+.cf-choice input{border-radius:50%}
+.cf-choice input::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .25s var(--ease)}
+.cf-choice input:checked{border-color:var(--ink)}
+.cf-choice input:checked::before{transform:scale(1)}
+.cf-check input:checked{border-color:var(--ink);background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6 11.5l3.4 3.3L16.5 7.5' fill='none' stroke='%23F6F4EE' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.cf-choice input:focus-visible,.cf-check input:focus-visible{outline:2px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 5px rgba(var(--glow),.22)}
+.cf-field.is-invalid .cf-check input{border-color:var(--err);border-width:2px}
+.cf-consent .cf-body{grid-column:2}
+/* 同意の行：名前の箱が長いときは名前の箱の中で折り、必須の札は同じ行の右に残す */
+.cf-consent-row{display:flex;align-items:center;gap:6px 16px}
+.cf-consent-row .cf-check{min-width:0}
+.cf-actions{display:flex;flex-direction:column;align-items:flex-start;gap:24px;margin-top:clamp(40px,4.4vw,64px);margin-left:calc((100% - var(--gap)) / 11 * 3 + var(--gap))}
+.cf-button{min-width:min(100%,260px);font:inherit;font-size:15px;font-weight:500;letter-spacing:.1em;cursor:pointer}
+.cf-status{margin:0;max-width:34em;scroll-margin-bottom:24px;font-family:var(--serif);font-size:clamp(16px,1.2vw,18px);line-height:1.9;letter-spacing:.06em}
+.cf-status:not(:empty){padding:18px 24px;border:1px solid var(--ink);background:rgba(255,255,255,.55)}
+.contact-other .contact-block p:not(.btn-row){max-width:30em}
+@media (max-width:899px){
+  .cf-field{grid-template-columns:minmax(0,1fr);gap:10px}
+  .cf-head{min-height:0}
+  .cf-consent .cf-body{grid-column:1}
+  .cf-actions{margin-left:0}
+}
+@media (max-width:719px){
+  .cf-button{width:100%}
+  .cf-choices{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){.cf-input,.cf-choice input::before{transition:none}}
+/* スマホは句点が写真の上に来ない（写真は下の 58%）ので、紙の丸は前の形のまま（句点の後ろの色の差 3 に余裕を持たせる） */
+@media (max-width:719px){.hero-cross::after{width:1.1em;height:1.1em;background:radial-gradient(closest-side,var(--paper) 0,var(--paper) 64%,rgba(246,244,238,0) 100%)}}
