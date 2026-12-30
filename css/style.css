@@ -249,3 +249,9 @@ section[id]{scroll-margin-top:0}
 p,li,label{word-break:keep-all;overflow-wrap:anywhere}
 .bridge{word-break:keep-all;overflow-wrap:anywhere}
 .address-part,.email-link,.email-link .label{word-break:normal}
+
+/* 2026-12-31 便利屋とハウスクリーニングの2つの入口を並べる */
+.related-link+.related-link{display:block;margin-top:14px}
+.contact-block .button-stack{margin-top:30px}
+.contact-block .button-stack .green-button{margin:0}
+@media(min-width:769px){.button-stack .green-button{width:min(100%,420px);max-width:none}}

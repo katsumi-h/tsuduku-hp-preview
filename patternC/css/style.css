@@ -519,3 +519,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 32px - var(--s6)); }
   /* 藍の箱は、紙でも地の色を出す（出さないと白い字が消える） */
   .panel-dark { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* 2026-12-31 便利屋とハウスクリーニングの2つの入口を並べる */
+.related-link + .related-link { display: flex; }
+.contact-block .button-stack { margin-top: auto; }
+@media (max-width: 1023px) { .contact-block .button-stack { margin-top: 0; width: 100%; } }

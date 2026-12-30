@@ -650,3 +650,7 @@ main{display:block;overflow:hidden;overflow:clip}
 @media (prefers-reduced-motion:reduce){.cf-input,.cf-choice input::before{transition:none}}
 /* スマホは句点が写真の上に来ない（写真は下の 58%）ので、紙の丸は前の形のまま（句点の後ろの色の差 3 に余裕を持たせる） */
 @media (max-width:719px){.hero-cross::after{width:1.1em;height:1.1em;background:radial-gradient(closest-side,var(--paper) 0,var(--paper) 64%,rgba(246,244,238,0) 100%)}}
+
+/* 2026-12-31 便利屋とハウスクリーニングの2つの入口を並べる */
+.footer-related a+a{display:block}
+.contact-block .btn-list{margin-top:auto}
