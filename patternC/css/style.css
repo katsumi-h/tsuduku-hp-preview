@@ -524,3 +524,22 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 32px - var(--s6)); }
 .related-link + .related-link { display: flex; }
 .contact-block .button-stack { margin-top: auto; }
 @media (max-width: 1023px) { .contact-block .button-stack { margin-top: 0; width: 100%; } }
+
+/* 2026-12-31 便利屋とハウスクリーニングのボタン：大きさをそろえ、色を分ける（便利屋＝藍・ハウスクリーニング＝青緑）
+   藍の箱の中では、どちらも明るい地に藍の字にする */
+.button-stack:has(.to-benriya) { flex-direction: column; }
+.button-stack:has(.to-benriya) li { width: min(100%, 360px); }
+.button-stack .btn.to-benriya, .button-stack .btn.to-cleaning { width: 100%; }
+.btn.to-benriya { background: var(--ink); border-color: var(--ink); color: #fff; }
+.btn.to-benriya:hover { background: var(--accent); border-color: var(--accent); }
+.btn.to-cleaning { background: #1F7470; border-color: #1F7470; color: #fff; }
+.btn.to-cleaning:hover { background: #185D5A; border-color: #185D5A; }
+.panel-dark .btn.to-benriya { background: #fff; border-color: #fff; color: var(--ink); }
+.panel-dark .btn.to-benriya:hover { background: var(--line); border-color: var(--line); }
+.panel-dark .btn.to-cleaning { background: #A9DCD4; border-color: #A9DCD4; color: var(--ink); }
+.panel-dark .btn.to-cleaning:hover { background: #C4E8E2; border-color: #C4E8E2; }
+.contact-block .button-stack:has(.to-benriya) { width: 100%; }
+@media (max-width: 719px) { .button-stack:has(.to-benriya) li { width: 100%; } }
+.button-stack:has(.to-benriya) { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; }
+.button-stack .btn.to-benriya, .button-stack .btn.to-cleaning { margin-top: 0; }
+.intro-side > .button-stack:has(.to-benriya):only-child { margin-top: 0; }

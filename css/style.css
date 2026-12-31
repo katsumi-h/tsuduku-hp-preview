@@ -255,3 +255,11 @@ p,li,label{word-break:keep-all;overflow-wrap:anywhere}
 .contact-block .button-stack{margin-top:30px}
 .contact-block .button-stack .green-button{margin:0}
 @media(min-width:769px){.button-stack .green-button{width:min(100%,420px);max-width:none}}
+
+/* 2026-12-31 便利屋とハウスクリーニングのボタン：大きさをそろえ、色を分ける（便利屋＝緑・ハウスクリーニング＝だいだいの濃い色） */
+.button-stack .green-button.to-benriya,.button-stack .green-button.to-cleaning{width:min(100%,360px);max-width:none}
+.green-button.to-cleaning{background:#ad4f05}
+.green-button.to-cleaning:hover{background:#8a3e03}
+@media(max-width:768px){.button-stack .green-button.to-benriya,.button-stack .green-button.to-cleaning{width:100%}}
+.button-stack:has(.to-benriya){grid-auto-rows:1fr;gap:16px}
+.section .button-stack .green-button.to-benriya,.section .button-stack .green-button.to-cleaning{margin:0}

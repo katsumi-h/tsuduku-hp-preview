@@ -654,3 +654,15 @@ main{display:block;overflow:hidden;overflow:clip}
 /* 2026-12-31 便利屋とハウスクリーニングの2つの入口を並べる */
 .footer-related a+a{display:block}
 .contact-block .btn-list{margin-top:auto}
+
+/* 2026-12-31 便利屋とハウスクリーニングのボタン：大きさをそろえ、色を分ける（便利屋＝墨・ハウスクリーニング＝光の色を濃くした茶） */
+.btn.to-benriya,.btn.to-cleaning{width:min(100%,430px);color:#fff}
+.btn-list:has(.to-benriya){justify-items:stretch}
+.btn.to-benriya{background:var(--ink)}
+.btn.to-benriya::before{background:#2C3754}
+.btn.to-cleaning{background:#96490A;border-color:#96490A}
+.btn.to-cleaning::before{background:#7A3A06}
+@media(max-width:719px){.btn.to-benriya,.btn.to-cleaning{width:100%;max-width:440px}}
+.btn-list:has(.to-benriya){grid-auto-rows:1fr}
+.btn-list:has(.to-benriya) li{display:flex}
+@media(max-width:719px){.btn.to-benriya,.btn.to-cleaning{padding:0 14px;gap:10px;letter-spacing:.03em}}
